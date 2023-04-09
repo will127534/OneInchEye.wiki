@@ -22,33 +22,33 @@ Make sure your Raspberry Pi Compute Module 4 board has a 22-pin FPC connector wi
 
 # Compile and Install the Camera Driver
 
-1. Clone the Raspberry Pi Linux kernel repository and switch to the rpi-6.1.y branch.
+1. Clone the Raspberry Pi Linux kernel repository and switch to the rpi-6.1.y branch.  
 `git clone --depth=1 --branch rpi-6.1.y https://github.com/raspberrypi/linux`
 
-2. Change the current directory to the linux folder.
+2. Change the current directory to the linux folder.  
 `cd linux`
 
-3. The patch done on a specific commit, so if the driver patch does not apply successfully, fetch the specific commit with the following cmd and check out the fetched commit..
-`git fetch --depth=1 origin 0afb5e98488aed7017b9bf321b575d0177feb7ed`
-`git checkout 0afb5e98488aed7017b9bf321b575d0177feb7ed`
+3. The patch done on a specific commit, so if the driver patch does not apply successfully, fetch the specific commit with the following cmd and check out the fetched commit.  
+`git fetch --depth=1 origin 0afb5e98488aed7017b9bf321b575d0177feb7ed`  
+`git checkout 0afb5e98488aed7017b9bf321b575d0177feb7ed`  
 
-4. Apply the IMX283 camera driver patch to the kernel source code.
-`curl https://raw.githubusercontent.com/will127534/imx283-v4l2-driver/master/imx283.patch | git apply -v --index`
+4. Apply the IMX283 camera driver patch to the kernel source code.  
+`curl https://raw.githubusercontent.com/will127534/imx283-v4l2-driver/master/imx283.patch | git apply -v --index`  
 
-5. Configure the kernel for the Raspberry Pi Compute Module 4 board (bcm2711_defconfig).
-`make bcm2711_defconfig`
+5. Configure the kernel for the Raspberry Pi Compute Module 4 board (bcm2711_defconfig).  
+`make bcm2711_defconfig`  
 
-6. Compile the kernel image, modules, and device tree binaries using 4 concurrent jobs to speed up the process.
-`make -j4 Image.gz modules dtbs`
+6. Compile the kernel image, modules, and device tree binaries using 4 concurrent jobs to speed up the process.  
+`make -j4 Image.gz modules dtbs`  
 
-7. Install the compiled kernel modules to the appropriate system directories.
-`sudo make modules_install`
+7. Install the compiled kernel modules to the appropriate system directories.  
+`sudo make modules_install`  
 
-8. Copy the compiled kernel files.
-`sudo cp arch/arm64/boot/dts/broadcom/*.dtb /boot/`
-`sudo cp arch/arm64/boot/dts/overlays/*.dtb* /boot/overlays/`
-`sudo cp arch/arm64/boot/dts/overlays/README /boot/overlays/`
-`sudo cp arch/arm64/boot/Image.gz /boot/$KERNEL.img`
+8. Copy the compiled kernel files.  
+`sudo cp arch/arm64/boot/dts/broadcom/*.dtb /boot/`  
+`sudo cp arch/arm64/boot/dts/overlays/*.dtb* /boot/overlays/`  
+`sudo cp arch/arm64/boot/dts/overlays/README /boot/overlays/`  
+`sudo cp arch/arm64/boot/Image.gz /boot/$KERNEL.img`  
 
 
 ## 6. Update the Boot Configuration
