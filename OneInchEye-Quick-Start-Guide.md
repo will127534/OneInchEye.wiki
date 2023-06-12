@@ -8,7 +8,7 @@ Make sure your Raspberry Pi Compute Module 4 board has a 22-pin FPC connector wi
 
 ## 2. Assemble the Hardware
 
-1. Attach the OneInchEye camera board to the Raspberry Pi Compute Module 4 board using the 22-pin FPC connector. The FPC contact should face up rather then down. [FPC Guide](https://github.com/will127534/OneInchEye/wiki/How-to-connect-the-FPC-connector)
+1. Attach the OneInchEye camera board to the Raspberry Pi Compute Module 4 board using the 22-pin FPC connector to CAM1 connector. The FPC contact should face up rather then down. [FPC Guide](https://github.com/will127534/OneInchEye/wiki/How-to-connect-the-FPC-connector)
 2. Ensure that the camera board is securely connected and that the pins are properly aligned.
 
 ## 3. Set Up the Operating System
@@ -21,59 +21,50 @@ Make sure your Raspberry Pi Compute Module 4 board has a 22-pin FPC connector wi
 1. Connect your Raspberry Pi Compute Module 4 board to a power source and boot up the operating system.
 
 # Compile and Install the Camera Driver
+## 5. Setting Up the Tools
 
-The following steps are almost the same as [RPI Linux Compile Guide](https://www.raspberrypi.com/documentation/computers/linux_kernel.html#building-the-kernel), the only difference is here we need to apply a patch to the kernel before bcm2711_defconfig.
+First, install the necessary tools (`linux-headers`, `dkms`, and `git`):
 
-1. Install necessory tools to build kernel.  
-`sudo apt install git bc bison flex libssl-dev make`  
+```bash 
+sudo apt install linux-headers dkms git
+```
 
-2. Clone the Raspberry Pi Linux kernel repository and switch to the rpi-6.1.y branch.  
-`git clone --depth=1 --branch rpi-6.1.y https://github.com/raspberrypi/linux`  
+## 6. Fetching the Source Code, Compiling and Installing the Kernel Driver
 
-3. Change the current directory to the linux folder.  
-`cd linux`  
+Clone the repository to your local pi and navigate to the cloned directory:
 
-4. The patch done on a specific commit, so if the driver patch does not apply successfully, fetch the specific commit with the following cmd and check out the fetched commit.  
-`git fetch --depth=1 origin 0afb5e98488aed7017b9bf321b575d0177feb7ed`  
-`git checkout 0afb5e98488aed7017b9bf321b575d0177feb7ed`  
+```bash
+git clone https://github.com/will127534/imx283-v4l2-driver.git
+cd imx283-v4l2-driver/
+```
 
-5. Apply the IMX283 camera driver patch to the kernel source code.  
-`curl https://raw.githubusercontent.com/will127534/imx283-v4l2-driver/master/imx283.patch | git apply -v --index`  
+To compile and install the kernel driver, execute the provided installation script:
 
-6. Configure the kernel for the Raspberry Pi Compute Module 4 board (bcm2711_defconfig).  
-`KERNEL=kernel8`  
-`make bcm2711_defconfig`  
+```bash 
+./setup.sh
+```
 
-7. Compile the kernel image, modules, and device tree binaries using 4 concurrent jobs to speed up the process.  
-`make -j4 Image.gz modules dtbs`  
+## 7. Updating the Boot Configuration
 
-8. Install the compiled kernel modules to the appropriate system directories.  
-`sudo make modules_install`  
+Edit the boot configuration file using the following command:
 
-9. Copy the compiled kernel files.  
-`sudo cp arch/arm64/boot/dts/broadcom/*.dtb /boot/`  
-`sudo cp arch/arm64/boot/dts/overlays/*.dtb* /boot/overlays/`  
-`sudo cp arch/arm64/boot/dts/overlays/README /boot/overlays/`  
-`sudo cp arch/arm64/boot/Image.gz /boot/$KERNEL.img`  
+```bash
+sudo nano /boot/config.txt
+```
 
-
-## 6. Update the Boot Configuration
-
-Run the following command to edit the boot configuration file:
-
-`sudo nano /boot/config.txt`
-
-Locate the line containing camera_auto_detect and change its value to 0. And add the line `dtoverlay=imx283` so it looks like this:
+In the opened editor, locate the line containing `camera_auto_detect` and change its value to `0`. Then, add the line `dtoverlay=imx283`. So, it will look like this:
 
 ```
 camera_auto_detect=0
 dtoverlay=imx283
 ```
 
-Save the changes and exit the editor.
+After making these changes, save the file and exit the editor.
+
+Remember to reboot your system for the changes to take effect.
 
 
-## 7. Compile Libcamera
+## 8. Compile Libcamera
 We also need to recompile Libcamera and Libcamera-apps so that they recognize the IMX283 sensor. The following steps are similar to the [Libcamera Compile Guide](https://www.raspberrypi.com/documentation/computers/camera_software.html#building-libcamera-and-libcamera-apps), but the repository is changed to a forked version that supports IMX283 (https://github.com/will127534/libcamera).
 
 First, install the required dependencies:  
@@ -110,13 +101,13 @@ Finally, compile the libcamera-apps:
 `sudo make install`  
 `sudo ldconfig `  
 
-## 8. Reboot the Raspberry Pi
+## 9. Reboot the Raspberry Pi
 
 Run the following command to reboot the Raspberry Pi:
 
 `sudo reboot`
 
-## 9. Test the Camera
+## 10. Test the Camera
 
 Once the Raspberry Pi has rebooted, open a terminal window and run the following command to test the camera:
 
