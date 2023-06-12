@@ -41,7 +41,7 @@ cd imx283-v4l2-driver/
 To compile and install the kernel driver, execute the provided installation script:
 
 ```bash 
-./setup.sh
+sudo ./setup.sh
 ```
 
 ## 7. Updating the Boot Configuration
