@@ -94,6 +94,7 @@ Finally, compile the libcamera-apps:
 `cd ~`  
 `git clone https://github.com/raspberrypi/libcamera-apps.git`  
 `cd libcamera-apps`  
+`git checkout 8c94e5703e4bd0cf4ba1fa7f8c16c0dab421e235`  
 `mkdir build`  
 `cd build`  
 `cmake .. -DENABLE_DRM=1 -DENABLE_X11=1 -DENABLE_QT=1 -DENABLE_OPENCV=0 -DENABLE_TFLITE=0`  
