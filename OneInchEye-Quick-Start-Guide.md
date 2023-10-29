@@ -78,6 +78,10 @@ First, install the required dependencies:
 `sudo apt install -y libgnutls28-dev openssl libtiff5-dev pybind11-dev`
 `sudo pip3 install pyyaml ply`  
 `sudo pip3 install --upgrade meson`  
+
+For Bookworm, pip won't work so we installed by apt:
+`sudo apt-get install python3-yaml `
+
 `sudo apt install -y libglib2.0-dev libgstreamer-plugins-base1.0-dev`  
 
 Next, clone the forked Libcamera repository and compile it:  
