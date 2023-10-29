@@ -75,6 +75,7 @@ First, install the required dependencies:
 `sudo apt install -y qtbase5-dev libqt5core5a libqt5gui5 libqt5widgets5`  
 `sudo apt install -y meson`  
 `sudo apt install -y cmake`  
+`sudo apt install -y libgnutls28-dev openssl libtiff5-dev pybind11-dev`
 `sudo pip3 install pyyaml ply`  
 `sudo pip3 install --upgrade meson`  
 `sudo apt install -y libglib2.0-dev libgstreamer-plugins-base1.0-dev`  
