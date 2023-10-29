@@ -70,7 +70,7 @@ We also need to recompile Libcamera and Libcamera-apps so that they recognize th
 First, install the required dependencies:  
 
 `sudo apt install -y libcamera-dev libepoxy-dev libjpeg-dev libtiff5-dev`  
-`sudo apt install -y libboost-dev`  
+`sudo apt install -y libboost-dev libyaml-dev`  
 `sudo apt install -y libgnutls28-dev openssl libtiff5-dev`  
 `sudo apt install -y qtbase5-dev libqt5core5a libqt5gui5 libqt5widgets5`  
 `sudo apt install -y meson`  
