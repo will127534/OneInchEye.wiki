@@ -118,4 +118,4 @@ Run the following command to reboot the Raspberry Pi:
 
 Once the Raspberry Pi has rebooted, open a terminal window and run the following command to test the camera:
 
-`libcamera-vid -t 0`
+`libcamera-still -r -o test.jpg -f -t 0`
