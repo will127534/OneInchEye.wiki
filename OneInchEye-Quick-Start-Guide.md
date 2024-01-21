@@ -69,20 +69,13 @@ We also need to recompile Libcamera and Libcamera-apps so that they recognize th
 
 First, install the required dependencies:  
 
-`sudo apt install -y libcamera-dev libepoxy-dev libjpeg-dev libtiff5-dev`  
-`sudo apt install -y libboost-dev libyaml-dev`  
-`sudo apt install -y libgnutls28-dev openssl libtiff5-dev`  
+
+`sudo apt install -y libboost-dev`  
+`sudo apt install -y libgnutls28-dev openssl libtiff5-dev pybind11-dev`  
 `sudo apt install -y qtbase5-dev libqt5core5a libqt5gui5 libqt5widgets5`  
-`sudo apt install -y meson`  
-`sudo apt install -y cmake`  
-`sudo apt install -y libgnutls28-dev openssl libtiff5-dev pybind11-dev`
-`sudo apt install -y libglib2.0-dev libgstreamer-plugins-base1.0-dev`  
+`sudo apt install -y meson cmake`  
+`sudo apt install -y python3-yaml python3-ply`  
 
-`sudo pip3 install pyyaml ply`  
-`sudo pip3 install --upgrade meson`  
-
-For Bookworm, pip won't work so we installed by apt:  
-`sudo apt-get install python3-yaml `
 
 
 Next, clone the forked Libcamera repository and compile it:  
@@ -90,23 +83,29 @@ Next, clone the forked Libcamera repository and compile it:
 `cd ~`  
 `git clone https://github.com/will127534/libcamera.git`  
 `cd libcamera`  
-`meson build --buildtype=release -Dpipelines=raspberrypi -Dipas=raspberrypi -Dv4l2=true -Dgstreamer=enabled -Dtest=false -Dlc-compliance=disabled -Dcam=disabled -Dqcam=enabled -Ddocumentation=disabled`  
+`meson setup build --buildtype=release -Dpipelines=rpi/vc4,rpi/pisp -Dipas=rpi/vc4,rpi/pisp -Dv4l2=true -Dgstreamer=disabled -Dtest=false -Dlc-compliance=disabled -Dcam=disabled -Dqcam=disabled -Ddocumentation=disabled -Dpycamera=enabled`  
 `ninja -C build`  
 `sudo ninja -C build install`  
 
+
 Finally, compile the libcamera-apps:  
 
-`sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev`  
+
+`sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev libjpeg-dev libtiff5-dev libpng-dev libepoxy-dev`  
+`sudo apt install -y meson ninja-build`  
+`sudo apt-get install libtiff4`  
 `cd ~`  
-`git clone https://github.com/raspberrypi/libcamera-apps.git`  
-`cd libcamera-apps`  
-`git checkout 8c94e5703e4bd0cf4ba1fa7f8c16c0dab421e235`  
-`mkdir build`  
-`cd build`  
-`cmake .. -DENABLE_DRM=1 -DENABLE_X11=1 -DENABLE_QT=1 -DENABLE_OPENCV=0 -DENABLE_TFLITE=0`  
-`make -j4`  
-`sudo make install`  
-`sudo ldconfig `  
+`git clone https://github.com/raspberrypi/rpicam-apps.git`  
+`cd rpicam-apps`  
+For Raspberry Pi OS:  
+`meson setup build -Denable_libav=true -Denable_drm=true -Denable_egl=true -Denable_qt=true -Denable_opencv=false -Denable_tflite=false`  
+For Raspberry Pi OS Lite:  
+`meson setup build -Denable_libav=false -Denable_drm=true -Denable_egl=false -Denable_qt=false -Denable_opencv=false -Denable_tflite=false`  
+
+
+`meson compile -C build `  
+`sudo meson install -C build`  
+`sudo ldconfig`  
 
 ## 9. Reboot the Raspberry Pi
 
