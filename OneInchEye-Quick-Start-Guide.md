@@ -94,9 +94,8 @@ Finally, compile the libcamera-apps:
 
 `sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev libjpeg-dev libtiff5-dev libpng-dev libepoxy-dev`  
 `sudo apt install -y meson ninja-build`  
-`sudo apt-get install libtiff4`  
 `cd ~`  
-`git clone https://github.com/raspberrypi/rpicam-apps.git`  
+`git clone https://github.com/will127534/rpicam-apps.git`  
 `cd rpicam-apps`  
 For Raspberry Pi OS:  
 `meson setup build -Denable_libav=true -Denable_drm=true -Denable_egl=true -Denable_qt=true -Denable_opencv=false -Denable_tflite=false`  
@@ -118,4 +117,4 @@ Run the following command to reboot the Raspberry Pi:
 
 Once the Raspberry Pi has rebooted, open a terminal window and run the following command to test the camera:
 
-`libcamera-still -r -o test.jpg -f -t 0`
+`rpicam-still -r -o test.jpg -f -t 0`
