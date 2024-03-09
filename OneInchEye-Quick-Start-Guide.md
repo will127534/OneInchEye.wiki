@@ -47,9 +47,6 @@ dtoverlay=imx283
 
 After making these changes, save the file and exit the editor.
 
-Remember to reboot your system for the changes to take effect.
-
-
 ## 7. Compile Libcamera
 We also need to recompile Libcamera and Libcamera-apps so that they recognize the IMX283 sensor. The following steps are similar to the [Libcamera Compile Guide](https://www.raspberrypi.com/documentation/computers/camera_software.html#building-libcamera-and-libcamera-apps), but the repository is changed to a forked version that supports IMX283 (https://github.com/will127534/libcamera).
 
