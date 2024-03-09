@@ -30,22 +30,7 @@ First, install the necessary tools (`linux-headers`, `dkms`, and `git`):
 sudo apt install linux-headers dkms git
 ```
 
-## 6. Fetching the Source Code, Compiling and Installing the Kernel Driver
-
-Clone the repository to your local pi and navigate to the cloned directory:
-
-```bash
-git clone https://github.com/will127534/imx283-v4l2-driver.git
-cd imx283-v4l2-driver/
-```
-
-To compile and install the kernel driver, execute the provided installation script:
-
-```bash 
-sudo ./setup.sh
-```
-
-## 7. Updating the Boot Configuration
+## 6. Updating the Boot Configuration
 
 Edit the boot configuration file using the following command:
 
@@ -69,7 +54,7 @@ After making these changes, save the file and exit the editor.
 Remember to reboot your system for the changes to take effect.
 
 
-## 8. Compile Libcamera
+## 7. Compile Libcamera
 We also need to recompile Libcamera and Libcamera-apps so that they recognize the IMX283 sensor. The following steps are similar to the [Libcamera Compile Guide](https://www.raspberrypi.com/documentation/computers/camera_software.html#building-libcamera-and-libcamera-apps), but the repository is changed to a forked version that supports IMX283 (https://github.com/will127534/libcamera).
 
 First, install the required dependencies:  
@@ -110,6 +95,22 @@ For Raspberry Pi OS Lite:
 `meson compile -C build `  
 `sudo meson install -C build`  
 `sudo ldconfig`  
+
+
+## 8. Fetching the Source Code, Compiling and Installing the Kernel Driver
+
+Clone the repository to your local pi and navigate to the cloned directory:
+
+```bash
+git clone https://github.com/will127534/imx283-v4l2-driver.git
+cd imx283-v4l2-driver/
+```
+
+To compile and install the kernel driver, execute the provided installation script:
+
+```bash 
+sudo ./setup.sh
+```
 
 ## 9. Reboot the Raspberry Pi
 
