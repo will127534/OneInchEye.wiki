@@ -59,6 +59,10 @@ In the opened editor, locate the line containing `camera_auto_detect` and change
 camera_auto_detect=0
 dtoverlay=imx283
 ```
+Also comment out the line `disable_fw_kms_setup=1`
+```
+#disable_fw_kms_setup=1
+```
 
 After making these changes, save the file and exit the editor.
 
