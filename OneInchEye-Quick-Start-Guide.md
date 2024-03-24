@@ -9,17 +9,15 @@ Make sure you are using Raspberry Pi5 or your Raspberry Pi Compute Module 4 boar
 
 ## 2. Assemble the Hardware
 
-### 2.a Attach the OneInchEye camera board to the CAM1 connector. The FPC contact should face up rather then down. [FPC Guide](https://github.com/will127534/OneInchEye/wiki/How-to-connect-the-FPC-connector)
-### 2.b Ensure that the camera board is securely connected and that the pins are properly aligned.
+Attach the OneInchEye camera board to the CAM1 connector. The FPC contact should face up rather then down [FPC Guide](https://github.com/will127534/OneInchEye/wiki/How-to-connect-the-FPC-connector). And insure that the camera board is securely connected and that the pins are properly aligned.
 
 ## 3. Set Up the Operating System
 
-### 3.a Download and flash the latest 64bit Raspberry Pi OS for your Compute Module 4 board.
-### 3.b Insert the microSD card (with the flashed OS) into your Raspberry Pi Compute Module 4 board.
+Download and flash the latest 64bit Raspberry Pi OS for your board. Then insert the microSD card (with the flashed OS) into your Raspberry Pi board.
 
 ## 4. Power Up the Raspberry Pi
 
-Connect your Raspberry Pi Compute Module 4 board to a power source and boot up the operating system.
+Connect your Raspberry Pi board to a power source and boot up the operating system.
 
 ## 5. Compile Libcamera and Libcmaera-apps
 We also need to recompile Libcamera and Libcamera-apps so that they recognize the IMX283 sensor. The following steps are similar to the [Libcamera Compile Guide](https://www.raspberrypi.com/documentation/computers/camera_software.html#building-libcamera-and-libcamera-apps), but the repository is changed to a forked version that supports IMX283 (https://github.com/will127534/libcamera).
