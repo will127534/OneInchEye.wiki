@@ -9,13 +9,13 @@ Make sure you are using Raspberry Pi5 or your Raspberry Pi Compute Module 4 boar
 
 ## 2. Assemble the Hardware
 
-2.a Attach the OneInchEye camera board to the CAM1 connector. The FPC contact should face up rather then down. [FPC Guide](https://github.com/will127534/OneInchEye/wiki/How-to-connect-the-FPC-connector)
-2.b Ensure that the camera board is securely connected and that the pins are properly aligned.
+### 2.a Attach the OneInchEye camera board to the CAM1 connector. The FPC contact should face up rather then down. [FPC Guide](https://github.com/will127534/OneInchEye/wiki/How-to-connect-the-FPC-connector)
+### 2.b Ensure that the camera board is securely connected and that the pins are properly aligned.
 
 ## 3. Set Up the Operating System
 
-3.a Download and flash the latest 64bit Raspberry Pi OS for your Compute Module 4 board.
-3.b Insert the microSD card (with the flashed OS) into your Raspberry Pi Compute Module 4 board.
+### 3.a Download and flash the latest 64bit Raspberry Pi OS for your Compute Module 4 board.
+### 3.b Insert the microSD card (with the flashed OS) into your Raspberry Pi Compute Module 4 board.
 
 ## 4. Power Up the Raspberry Pi
 
@@ -24,11 +24,11 @@ Connect your Raspberry Pi Compute Module 4 board to a power source and boot up t
 ## 5. Compile Libcamera and Libcmaera-apps
 We also need to recompile Libcamera and Libcamera-apps so that they recognize the IMX283 sensor. The following steps are similar to the [Libcamera Compile Guide](https://www.raspberrypi.com/documentation/computers/camera_software.html#building-libcamera-and-libcamera-apps), but the repository is changed to a forked version that supports IMX283 (https://github.com/will127534/libcamera).
 
-5.a Install the required dependencies:  
+### 5.a Install the required dependencies:  
 
 `sudo apt install -y libboost-dev libgnutls28-dev openssl libtiff5-dev pybind11-dev qtbase5-dev libqt5core5a libqt5gui5 libqt5widgets5 meson cmake python3-yaml python3-ply`  
 
-5.b Clone the forked Libcamera repository and compile it:  
+### 5.b Clone the forked Libcamera repository and compile it:  
 ```
 cd ~  
 git clone https://github.com/will127534/libcamera.git  
@@ -38,7 +38,7 @@ ninja -C build
 sudo ninja -C build install  
 ```
 
-5.c Compile the libcamera-apps:  
+### 5.c Compile the libcamera-apps:  
 ```
 sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev libjpeg-dev libtiff5-dev libpng-dev libepoxy-dev  
 sudo apt install -y meson ninja-build   
