@@ -19,14 +19,14 @@ Download and flash the latest 64bit Raspberry Pi OS for your board. Then insert 
 
 Connect your Raspberry Pi board to a power source and boot up the operating system.
 
-## 5. Compile Libcamera and Libcmaera-apps
+## 5. Compile Libcamera and Libcamera-apps
 We also need to recompile Libcamera and Libcamera-apps so that they recognize the IMX283 sensor. The following steps are similar to the [Libcamera Compile Guide](https://www.raspberrypi.com/documentation/computers/camera_software.html#building-libcamera-and-libcamera-apps), but the repository is changed to a forked version that supports IMX283 (https://github.com/will127534/libcamera).
 
 ### 5.a Install the required dependencies:  
 
 `sudo apt install -y libboost-dev libgnutls28-dev openssl libtiff5-dev pybind11-dev qtbase5-dev libqt5core5a libqt5gui5 libqt5widgets5 meson cmake python3-yaml python3-ply`  
 
-### 5.b Clone the forked Libcamera repository and compile it:  
+### 5.b Setup Libcamera:  
 ```
 cd ~  
 git clone https://github.com/will127534/libcamera.git  
@@ -36,7 +36,7 @@ ninja -C build
 sudo ninja -C build install  
 ```
 
-### 5.c Compile the libcamera-apps:  
+### 5.c Setup libcamera-apps:  
 ```
 sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev libjpeg-dev libtiff5-dev libpng-dev libepoxy-dev  
 sudo apt install -y meson ninja-build   
