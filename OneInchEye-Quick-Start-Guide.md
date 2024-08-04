@@ -40,6 +40,7 @@ sudo ninja -C build install
 ```
 sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev
 sudo apt install -y meson ninja-build
+sudo apt install libavcodec-dev libavdevice-dev libavformat-dev libswresample-dev
 cd ~  
 git clone https://github.com/will127534/rpicam-apps.git
 cd rpicam-apps
