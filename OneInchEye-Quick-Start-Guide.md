@@ -40,7 +40,7 @@ sudo ninja -C build install
 ```
 sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev
 sudo apt install -y meson ninja-build
-sudo apt install libavcodec-dev libavdevice-dev libavformat-dev libswresample-dev
+sudo apt install -y libavcodec-dev libavdevice-dev libavformat-dev libswresample-dev
 cd ~  
 git clone https://github.com/will127534/rpicam-apps.git
 cd rpicam-apps
@@ -132,3 +132,6 @@ If you got the "rpicam-apps only supports the raspberry pi platform" error, that
 ```
 
 And re-install the driver + double check the dtoverlay=imx283 should help
+
+2. Kernel header not found
+If you are using a non-release version of Raspberry Pi Kernel, it might not be in the kernel-header package and you will need to download it using `rpi-source` [Github](https://github.com/RPi-Distro/rpi-source)
