@@ -116,3 +116,19 @@ Once the Raspberry Pi has rebooted, open a terminal window and run the following
 
 If you want to run it through SSH terminal and see the preview on a HDMI monitor like me, you can use:  
 `export DISPLAY=:0; rpicam-still -r -o test.jpg -f -t 0`
+
+
+## Footnote + Troubleshooting steps:
+
+1. "rpicam-apps only supports the raspberry pi platform"
+If you got the "rpicam-apps only supports the raspberry pi platform" error, that can actually mean the driver is not loaded correctly, check if you see the imx283 in dmesg by `dmesg | grep imx283`, you should see some message like:
+
+```
+[    3.328314] rp1-cfe 1f00110000.csi: found subdevice /axi/pcie@120000/rp1/i2c@88000/imx283@1a
+[    4.265573] imx283 6-001a: Device found
+[    4.265620] imx283 6-001a: Pixel Rate : 451968432
+[    4.265627] imx283 6-001a: Setting default HBLANK : 81, VBLANK : 336 with PixelRate: 451968432
+[    4.265644] rp1-cfe 1f00110000.csi: Using sensor imx283 6-001a for capture
+```
+
+And re-install the driver + double check the dtoverlay=imx283 should help
