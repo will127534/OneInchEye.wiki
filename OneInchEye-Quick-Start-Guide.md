@@ -38,8 +38,8 @@ sudo ninja -C build install
 
 ### 5.c Setup libcamera-apps:  
 ```
-sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev libjpeg-dev libtiff5-dev libpng-dev libepoxy-dev  
-sudo apt install -y meson ninja-build   
+sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev
+sudo apt install -y meson ninja-build
 cd ~  
 git clone https://github.com/will127534/rpicam-apps.git
 cd rpicam-apps
