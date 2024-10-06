@@ -9,7 +9,9 @@ Make sure you are using Raspberry Pi5 or your Raspberry Pi Compute Module 4 boar
 
 ## 2. Assemble the Hardware
 
-Attach the OneInchEye camera board to the CAM1 connector. The FPC contact should face up rather then down [FPC Guide](https://github.com/will127534/OneInchEye/wiki/How-to-connect-the-FPC-connector). And insure that the camera board is securely connected and that the pins are properly aligned.
+Attach the OneInchEye camera board to the CAM1 connector.  
+[FPC Guide](https://github.com/will127534/OneInchEye/wiki/How-to-connect-the-FPC-connector).  
+And insure that the camera board is securely connected and that the pins are properly aligned.
 
 ## 3. Set Up the Operating System
 
