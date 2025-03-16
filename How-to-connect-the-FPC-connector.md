@@ -1,15 +1,16 @@
 # V2.0 Camera module FPC Connection
 1. Put the latch in relax state
-![](https://imgur.com/N4lJhdr.jpg)
+![_DSC6807](https://github.com/user-attachments/assets/276b71f3-d480-454b-b133-56de0750f299)
 
 2. Insert the FPC cable
-![](https://imgur.com/dz2mBxH.jpg)
+![_DSC6808](https://github.com/user-attachments/assets/cee4139d-b15b-41b8-8197-36747ac8fc2f)
 
 3. Lock the FPC connector
-![](https://imgur.com/57tCVVE.jpg)
+![_DSC6809](https://github.com/user-attachments/assets/5da3ec01-ef51-4a1e-9b51-40ae8985839a)
 
 4. Make sure the FPC is not tilted 
-![](https://imgur.com/R02Vtyg.jpg)
+![_DSC6811](https://github.com/user-attachments/assets/782921a6-1a3b-4a50-a4b4-ede312d3a525)
+
 
 # Pre v2.0 Camera module FPC Connection
 1. Lift the FPC connector
