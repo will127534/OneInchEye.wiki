@@ -14,14 +14,13 @@
 
 # Pre v2.0 Camera module FPC Connection
 1. Lift the FPC connector
-![](https://imgur.com/ouiB0fn.jpg)
+![_DSC8269](https://github.com/user-attachments/assets/e54c2790-0c91-493b-8b9f-322c6eb6f1ea)
 
 2. Insert the FPC cable
-![](https://imgur.com/IiXeJkv.jpg)
+![_DSC8271](https://github.com/user-attachments/assets/87aab508-3ede-4e85-9936-603b5550e4d0)
 
 3. Lock the FPC connector
-![](https://imgur.com/xDtFwtu.jpg)
-
+![_DSC8272](https://github.com/user-attachments/assets/828c8f56-857c-4e68-a346-1151fc3bac59)
 
 # RPI5 FPC Connection
 
