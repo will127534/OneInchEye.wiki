@@ -69,11 +69,19 @@ sudo apt install linux-headers dkms git
 
 Clone the repository to your local pi and navigate to the cloned directory:
 
+For Kernel 6.6.y (check uname -r output):
 ```bash
 git clone https://github.com/will127534/imx283-v4l2-driver.git
 cd imx283-v4l2-driver/
 ```
-Notes: If you are using kernel V6.1, use the branch kernel_6.1:  
+
+If you are using kernel 6.12, use the branch 6.12.y:  
+```bash
+git clone https://github.com/will127534/imx283-v4l2-driver.git --branch 6.12.y
+cd imx283-v4l2-driver/
+```
+
+If you are using kernel 6.1.y, use the branch kernel_6.1:  
 ```bash
 git clone https://github.com/will127534/imx283-v4l2-driver.git --branch kernel_6.1
 cd imx283-v4l2-driver/
