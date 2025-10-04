@@ -63,8 +63,14 @@ sudo ldconfig
 First, install the necessary tools (`linux-headers`, `dkms`, and `git`):
 
 ```bash 
-sudo apt install linux-headers dkms git
+sudo apt install -y dkms git
 ```
+Notes: If you are using Raspberry Pi OS release earlier then Trixie:
+
+```bash 
+sudo apt install -y linux-headers dkms git
+```
+
 ### 6.b Fetching the Source Code, Compiling and Installing the Kernel Driver
 
 Clone the repository to your local pi and navigate to the cloned directory:
