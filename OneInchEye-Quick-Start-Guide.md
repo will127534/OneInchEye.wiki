@@ -75,19 +75,20 @@ sudo apt install -y linux-headers dkms git
 
 Clone the repository to your local pi and navigate to the cloned directory:
 
-For Kernel 6.6.y (check uname -r output):
-```bash
-git clone https://github.com/will127534/imx283-v4l2-driver.git --branch 6.6.y
-cd imx283-v4l2-driver/
-```
 
-If you are using kernel 6.12, use the branch 6.12.y:  
+Check uname -r output, if you are using kernel 6.12 (Raspberry Pi OS Trixie and later release of Boorkworm), use the branch 6.12.y:  
 ```bash
 git clone https://github.com/will127534/imx283-v4l2-driver.git --branch 6.12.y
 cd imx283-v4l2-driver/
 ```
 
-If you are using kernel 6.1.y, use the branch 6.1.y:  
+For Kernel 6.6.y (Earlier release of Raspberry Pi OS Boorkworm):
+```bash
+git clone https://github.com/will127534/imx283-v4l2-driver.git --branch 6.6.y
+cd imx283-v4l2-driver/
+```
+
+For Kernel 6.1.y (I don't know why you will need this but 6.1.y is still supported):
 ```bash
 git clone https://github.com/will127534/imx283-v4l2-driver.git  --branch 6.1.y
 cd imx283-v4l2-driver/
