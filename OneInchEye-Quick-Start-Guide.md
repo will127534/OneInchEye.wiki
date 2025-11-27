@@ -42,7 +42,7 @@ sudo ninja -C build install
 ```
 sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev libepoxy-dev libjpeg-dev libtiff5-dev libpng-dev meson ninja-build libavcodec-dev libavdevice-dev libavformat-dev libswresample-dev
 cd ~  
-git clone https://github.com/will127534/rpicam-apps.git
+git clone https://github.com/will127534/rpicam-apps.git --branch stable
 cd rpicam-apps
 ```
 For Raspberry Pi OS:  
@@ -87,7 +87,7 @@ git clone https://github.com/will127534/imx283-v4l2-driver.git --branch 6.12.y
 cd imx283-v4l2-driver/
 ```
 
-If you are using kernel 6.1.y, use the branch kernel_6.1:  
+If you are using kernel 6.1.y, use the branch 6.1.y:  
 ```bash
 git clone https://github.com/will127534/imx283-v4l2-driver.git  --branch 6.1.y
 cd imx283-v4l2-driver/
