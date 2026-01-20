@@ -142,7 +142,7 @@ sudo apt install python3-libcamera=0.6.0+rpt20251202-1 python3-picamera2=0.3.33-
 echo "/usr/local/lib/aarch64-linux-gnu/python3.13/site-packages" | \
   sudo tee /usr/local/lib/python3.13/dist-packages/local-libcamera.pth
 ```
-
+Now picamera2 should be working.
 
 ## Footnote + Troubleshooting steps:
 
